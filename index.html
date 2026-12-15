@@ -192,6 +192,7 @@ td.nfa-name{color:#e91e8c!important;font-weight:800!important}
 .cbrow2{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:0.5px solid var(--bdr)}
 .cbrow2:last-child{border-bottom:none}
 .cblbl2{font-size:11.5px;cursor:pointer;user-select:none;color:var(--tx2);flex:1}
+.ecopy{display:inline-block;margin-left:6px;padding:0 4px;font-size:12px;line-height:16px;color:var(--tx3);cursor:pointer;border:1px solid var(--bdr);border-radius:4px;user-select:none}.ecopy:hover{color:var(--blue);border-color:var(--blue);background:var(--sur2)}
 .cbdate{font-size:10.5px;color:var(--tx3);margin-left:auto;white-space:nowrap;font-family:'IBM Plex Mono',monospace}
 .dinput{padding:3px 6px;font-size:11px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--sur2);color:var(--tx);font-family:inherit;cursor:pointer;margin-left:auto}
 .dinput:focus{outline:none}
@@ -748,7 +749,7 @@ html.noanim .toon-scene *{animation:none!important}
       </button>
       <div class="syncrow" style="margin-top:6px"><div class="sdot" id="sdot"></div><span class="stxt" id="stxt">Loading...</span></div>
       <div class="sbcnt" id="sbcnt"></div>
-      <div class="sbver" id="sbver" title="Code build date — if this doesn't match what you just uploaded, the live site is showing a cached/old version">Build 2026-12-15d</div>
+      <div class="sbver" id="sbver" title="Code build date — if this doesn't match what you just uploaded, the live site is showing a cached/old version">Build 2026-12-15e</div>
     </div>
     <div class="tsw"><input type="text" id="tq" placeholder="Filter trades..." oninput="filterTrades()" /></div>
     <div class="tlist" id="tlist"></div>
@@ -1865,7 +1866,7 @@ function render(){
       const em=(r.email||'').split(/[;,]/).map(e=>e.trim()).filter(Boolean);
       const allEmails=em.join(',');
       const _sp=splitToCc(r.email,r.contact,r.roles);const _toSet=new Set((_sp.to||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));const _multi=em.length>1;
-      const eH=em.map(e=>{const isTo=_toSet.has(e.toLowerCase());const tag=_multi?` <span class="rtag ${isTo?'rto':'rcc'}" title="Now ${isTo?'To':'Cc'} — click to move to ${isTo?'Cc':'To'}" onclick="event.stopPropagation();toggleRole(${r.id},'${btoa(e)}')">${isTo?'to':'cc'}</span>`:'';return `<a href="#" class="demail${r.vfy?' vfy':''}" onclick="openEmail(${r.id},event)" title="${r.vfy?'⚠ Please verify — this address may be wrong or unconfirmed':'Click to email '+r.company}">${e}</a>${tag}`;}).join('<br>');
+      const eH=em.map(e=>{const isTo=_toSet.has(e.toLowerCase());const tag=_multi?` <span class="rtag ${isTo?'rto':'rcc'}" title="Now ${isTo?'To':'Cc'} — click to move to ${isTo?'Cc':'To'}" onclick="event.stopPropagation();toggleRole(${r.id},'${btoa(e)}')">${isTo?'to':'cc'}</span>`:'';return `<a href="#" class="demail${r.vfy?' vfy':''}" onclick="openEmail(${r.id},event)" title="${r.vfy?'⚠ Please verify — this address may be wrong or unconfirmed':'Click to email '+r.company}">${e}</a><span class="ecopy" title="Copy this email address" onclick="event.stopPropagation();copyText('${e}','Email address copied ✓')">⧉</span>${tag}`;}).join('<br>');
       const nt=st.note||'';
       // Card highlight priority: Not Quote = red > Quote received = amber > Invited = blue
       const cardCls=(nfa?' nfa':noq?' nq':qrc?' qrcv':inv?' inv':'')+(emailSel.has(r.id)?' selem':'');
